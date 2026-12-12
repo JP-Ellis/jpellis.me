@@ -9,7 +9,7 @@
 "aqua:astral-sh/uv" = "0.13.10"
 
 "aqua:crate-ci/committed" = "1"
-"aqua:j178/prek" = "0.5"
+"aqua:j178/prek" = "0.6.1"
 "aqua:crate-ci/typos" = "1"
 "npm:wrangler" = "4"
 "pipx:yamlfix" = "1.19.1"
