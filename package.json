@@ -16,7 +16,7 @@
     "@astrojs/rss": "^4",
     "@astrojs/sitemap": "^3",
     "astro": "^7",
-    "sass": "^1"
+    "sass": "^2.0.0"
   },
   "aube": {
     "allowBuilds": {
