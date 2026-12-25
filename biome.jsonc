@@ -2,15 +2,11 @@
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "assist": { "actions": { "recommended": true } },
   "files": {
+    // rumdl handles Markdown.
     // aube owns its lockfiles, and Biome does not recognise them as generated.
-    "includes": ["**", "!**/aube-lock.yaml"]
+    "includes": ["**", "!**/aube-lock.yaml", "!**/*.md"]
   },
   "formatter": { "useEditorconfig": true },
-  // rumdl handles Markdown.
-  "markdown": {
-    "formatter": { "enabled": false },
-    "linter": { "enabled": false }
-  },
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "linter": {
     "rules": {
