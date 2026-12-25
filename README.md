@@ -39,17 +39,17 @@ JavaScript — client-side scripts only enhance an already-working page.
 
 ## Tech Stack
 
-| Area        | Choice                                                        |
-| ----------- | ------------------------------------------------------------- |
-| Framework   | Astro 7 (`output: static` + selective SSR)                    |
-| Hosting     | Cloudflare Workers (`@astrojs/cloudflare`), Workers KV        |
-| Language    | TypeScript                                                    |
-| Styling     | Sass with cascade layers and design tokens                    |
-| Content     | Markdown via Astro content collections (blog, projects)       |
-| Lint/format | Biome (JS/TS), tombi (TOML), yamlfix (YAML), rumdl (Markdown) |
-| Unit tests  | Vitest                                                        |
-| E2E tests   | Playwright                                                    |
-| Toolchain   | mise, aube (package manager), prek (pre-commit)               |
+| Area        | Choice                                                  |
+| ----------- | ------------------------------------------------------- |
+| Framework   | Astro 7 (`output: static` + selective SSR)              |
+| Hosting     | Cloudflare Workers (`@astrojs/cloudflare`), Workers KV  |
+| Language    | TypeScript                                              |
+| Styling     | Sass with cascade layers and design tokens              |
+| Content     | Markdown via Astro content collections (blog, projects) |
+| Lint/format | Biome (JS/TS, YAML), tombi (TOML), rumdl (Markdown)     |
+| Unit tests  | Vitest                                                  |
+| E2E tests   | Playwright                                              |
+| Toolchain   | mise, aube (package manager), prek (pre-commit)         |
 
 ## Getting Started
 
