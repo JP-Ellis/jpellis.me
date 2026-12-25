@@ -1,8 +1,7 @@
 export type Status = "active" | "maintained" | "archived" | "shipped" | "wip";
 
 export type ProjectLink =
-  | { kind: "github"; slug: string }
-  | { kind: "external"; url: string };
+  { kind: "github"; slug: string } | { kind: "external"; url: string };
 
 export interface ProjectEntry {
   name: string;

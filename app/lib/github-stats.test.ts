@@ -1,5 +1,5 @@
 // biome-ignore-all lint/style/useNamingConvention: test fixtures mirror the GitHub API response shape
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import fallbackJson from "../data/github-stats-fallback.json" with {
   type: "json",
 };
@@ -18,7 +18,7 @@ const SCOPE_ERROR_RE = /Resource not accessible by personal access token/u;
 // MARK: parseContributionTotals
 
 describe("parseContributionTotals", () => {
-  test("sums calendar total and restricted contributions", () => {
+  it("sums calendar total and restricted contributions", () => {
     const contributions = {
       contributionCalendar: { totalContributions: 2133 },
       restrictedContributionsCount: 485,
@@ -35,7 +35,7 @@ describe("parseContributionTotals", () => {
     expect(result.issues).toBe(29);
   });
 
-  test("restricted contributions are ADDED to total (not ignored)", () => {
+  it("restricted contributions are ADDED to total (not ignored)", () => {
     const contributions = {
       contributionCalendar: { totalContributions: 100 },
       restrictedContributionsCount: 50,
@@ -50,7 +50,7 @@ describe("parseContributionTotals", () => {
     expect(total).toBeGreaterThan(100);
   });
 
-  test("works when restricted count is zero", () => {
+  it("works when restricted count is zero", () => {
     const contributions = {
       contributionCalendar: { totalContributions: 500 },
       restrictedContributionsCount: 0,
@@ -64,7 +64,7 @@ describe("parseContributionTotals", () => {
     expect(total).toBe(500);
   });
 
-  test("throws on missing totalContributions", () => {
+  it("throws on missing totalContributions", () => {
     const contributions = {
       contributionCalendar: {},
       restrictedContributionsCount: 0,
@@ -78,7 +78,7 @@ describe("parseContributionTotals", () => {
     );
   });
 
-  test("throws on missing restrictedContributionsCount", () => {
+  it("throws on missing restrictedContributionsCount", () => {
     const contributions = {
       contributionCalendar: { totalContributions: 100 },
       totalCommitContributions: 0,
@@ -95,7 +95,7 @@ describe("parseContributionTotals", () => {
 // MARK: parseActivityItems
 
 describe("parseActivityItems", () => {
-  test("parses merged PR correctly", () => {
+  it("parses merged PR correctly", () => {
     const body = {
       items: [
         {
@@ -119,7 +119,7 @@ describe("parseActivityItems", () => {
     expect(items[0].url).toBe("https://github.com/owner/repo/pull/1");
   });
 
-  test("parses open PR correctly", () => {
+  it("parses open PR correctly", () => {
     const body = {
       items: [
         {
@@ -139,7 +139,7 @@ describe("parseActivityItems", () => {
     expect(item.state).toBe("open");
   });
 
-  test("parses closed (not merged) PR correctly", () => {
+  it("parses closed (not merged) PR correctly", () => {
     const body = {
       items: [
         {
@@ -159,7 +159,7 @@ describe("parseActivityItems", () => {
     expect(item.state).toBe("closed");
   });
 
-  test("parses open issue correctly (no pull_request field)", () => {
+  it("parses open issue correctly (no pull_request field)", () => {
     const body = {
       items: [
         {
@@ -179,7 +179,7 @@ describe("parseActivityItems", () => {
     expect(item.title).toBe("Bug: crash on startup");
   });
 
-  test("parses closed issue correctly", () => {
+  it("parses closed issue correctly", () => {
     const body = {
       items: [
         {
@@ -198,7 +198,7 @@ describe("parseActivityItems", () => {
     expect(item.state).toBe("closed");
   });
 
-  test("strips api.github.com prefix from repo URL", () => {
+  it("strips api.github.com prefix from repo URL", () => {
     const body = {
       items: [
         {
@@ -217,7 +217,7 @@ describe("parseActivityItems", () => {
     expect(item.repo).toBe("JP-Ellis/myrepo");
   });
 
-  test("throws on missing items field", () => {
+  it("throws on missing items field", () => {
     expect(() => parseActivityItems({})).toThrow("issue search items missing");
   });
 });
@@ -225,7 +225,7 @@ describe("parseActivityItems", () => {
 // MARK: contributionWindow
 
 describe("contributionWindow", () => {
-  test("returns exactly 365-day window in non-leap year", () => {
+  it("returns exactly 365-day window in non-leap year", () => {
     const now = new Date("2027-03-01T00:00:00Z");
     const { from, to } = contributionWindow(now);
 
@@ -235,7 +235,7 @@ describe("contributionWindow", () => {
     expect(days).toBe(365);
   });
 
-  test("from date is 365 days before to date (non-leap year)", () => {
+  it("from date is 365 days before to date (non-leap year)", () => {
     const now = new Date("2027-03-01T00:00:00Z");
     const { from, to } = contributionWindow(now);
 
@@ -244,7 +244,7 @@ describe("contributionWindow", () => {
     expect(to.toISOString().slice(0, 10)).toBe("2027-03-01");
   });
 
-  test("from date is 365 days before to date (leap-year-spanning)", () => {
+  it("from date is 365 days before to date (leap-year-spanning)", () => {
     const now = new Date("2026-03-01T00:00:00Z");
     const { from, to } = contributionWindow(now);
 
@@ -260,7 +260,7 @@ describe("contributionWindow", () => {
 // MARK: fallbackGithubStats
 
 describe("fallbackGithubStats", () => {
-  test("returns a valid GitHubStats shape", () => {
+  it("returns a valid GitHubStats shape", () => {
     const stats = fallbackGithubStats();
 
     expect(typeof stats.fetchedAt).toBe("string");
@@ -275,7 +275,7 @@ describe("fallbackGithubStats", () => {
     expect(Array.isArray(stats.recentActivity)).toBe(true);
   });
 
-  test("scalar counts match fallback.json values", () => {
+  it("scalar counts match fallback.json values", () => {
     const stats = fallbackGithubStats();
 
     expect(stats.commitContributions).toBe(fallbackJson.commitContributions);
@@ -284,7 +284,7 @@ describe("fallbackGithubStats", () => {
     expect(stats.publicRepos).toBe(fallbackJson.publicRepos);
   });
 
-  test("contributionWeeks has 53 weeks each with 7 days", () => {
+  it("contributionWeeks has 53 weeks each with 7 days", () => {
     const { contributionWeeks } = fallbackGithubStats();
 
     expect(contributionWeeks).toHaveLength(53);
@@ -293,7 +293,7 @@ describe("fallbackGithubStats", () => {
     }
   });
 
-  test("totalContributions is sum of all day counts", () => {
+  it("totalContributions is sum of all day counts", () => {
     const stats = fallbackGithubStats();
     const sum = stats.contributionWeeks
       .flatMap((w) => w.days)
@@ -302,7 +302,7 @@ describe("fallbackGithubStats", () => {
     expect(stats.totalContributions).toBe(sum);
   });
 
-  test("recentActivity items have correct ActivityItem shape", () => {
+  it("recentActivity items have correct ActivityItem shape", () => {
     const { recentActivity } = fallbackGithubStats();
 
     expect(recentActivity.length).toBeGreaterThan(0);
@@ -315,7 +315,7 @@ describe("fallbackGithubStats", () => {
     }
   });
 
-  test("period dates are YYYY-MM-DD strings", () => {
+  it("period dates are YYYY-MM-DD strings", () => {
     const { periodFrom, periodTo } = fallbackGithubStats();
 
     expect(periodFrom).toMatch(DATE_RE);
@@ -330,7 +330,7 @@ describe("fetchGithubStats transport errors", () => {
     vi.unstubAllGlobals();
   });
 
-  test("surfaces the body message when GitHub rejects the token", async () => {
+  it("surfaces the body message when GitHub rejects the token", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
@@ -345,7 +345,7 @@ describe("fetchGithubStats transport errors", () => {
     );
   });
 
-  test("surfaces GraphQL errors returned with a 200", async () => {
+  it("surfaces GraphQL errors returned with a 200", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
