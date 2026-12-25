@@ -12,22 +12,19 @@
 "aqua:j178/prek" = "0.6.2"
 "aqua:crate-ci/typos" = "1"
 "npm:wrangler" = "4"
-"pipx:yamlfix" = "1.19.1"
 
 [tasks.format]
-description = "Check formatting (biome, tombi, yamlfix)"
+description = "Check formatting (biome, tombi)"
 run = [
   "biome format .",
   "tombi format --check .",
-  "yamlfix -c {{cwd}}/.yamlfix.toml --exclude '**/aube-lock.yaml' --check .",
 ]
 
 [tasks."format:fix"]
-description = "Apply formatting fixes (biome, tombi, yamlfix)"
+description = "Apply formatting fixes (biome, tombi)"
 run = [
   "biome format --write .",
   "tombi format .",
-  "yamlfix -c {{cwd}}/.yamlfix.toml --exclude '**/aube-lock.yaml' .",
 ]
 
 [tasks.lint]

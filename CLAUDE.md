@@ -20,7 +20,7 @@ and gotchas that are easy to get wrong.
 - `mise run dev` — dev server. `mise run build` — production build.
 - `mise run preview` — build then serve the Worker via `wrangler dev`.
 - `mise run test` — Vitest unit tests + Playwright e2e.
-- `mise run check` / `check:fix` — format + lint (Biome, tombi, yamlfix).
+- `mise run check` / `check:fix` — format + lint (Biome, tombi).
 - `mise run data:update`, `mise run oss-contribs:update` — refresh baked-in
   GitHub data from the live API (need a token; see the README).
 
@@ -60,7 +60,7 @@ and gotchas that are easy to get wrong.
 ## Quality Gates
 
 - **Biome is the real lint/format gate.** It runs via the `biome-check`
-  pre-commit hook (pinned in `prek.toml`, currently Biome 2.5) — that is
+  pre-commit hook (pinned in `prek.toml`, currently Biome 2.6) — that is
   authoritative. The config (`biome.jsonc`) is `linter.rules.preset: "all"`
   (every stable rule on) with a few global disables and scoped overrides,
   each justified inline. Resolve a new finding by climbing the ladder: fix it,
@@ -70,7 +70,7 @@ and gotchas that are easy to get wrong.
 - `aubr check` runs `astro check` (type-checking). `scripts/` is **outside**
   the `tsconfig` include, so it is not type-checked there — but Biome still
   lints it.
-- Pre-commit runs via **prek** (`prek.toml`): Biome, tombi, yamlfix, rumdl
+- Pre-commit runs via **prek** (`prek.toml`): Biome, tombi, rumdl
   (Markdown), typos, shellcheck, and **committed** (commit-message lint —
   subjects ≤ 50 chars, Conventional Commits; `ci` is not an allowed type, use
   `chore`).
@@ -89,4 +89,4 @@ and gotchas that are easy to get wrong.
   them.
 - **The generated lockfiles are machine-owned artifacts.** `aube-lock.yaml` is
   excluded from both `typos` (it would "correct" package names/hashes) and
-  `yamlfix`; commit it exactly as the package manager wrote it.
+  Biome; commit it exactly as the package manager wrote it.
